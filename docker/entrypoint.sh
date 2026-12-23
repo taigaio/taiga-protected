@@ -18,7 +18,7 @@ echo Starting Taiga Protected
 
 exec gosu taiga gunicorn server:app \
     --name taiga_protected \
-    --bind 0.0.0.0:8003 \
+    --bind "${TAIGA_PROTECTED_BIND:-0.0.0.0:8003}" \
     --workers 4 \
     --worker-tmp-dir /dev/shm \
     --max-requests 3600 \
